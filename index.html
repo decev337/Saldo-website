@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сальдо — бухгалтерское обслуживание бизнеса</title>
+<meta name="description" content="Бухгалтерия, налоги, зарплата и отчётность на аутсорсе. Фиксированная цена, ответственность по договору, ответ за 2 часа.">
+<meta name="theme-color" content="#000000">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Сальдо — бухгалтерское обслуживание бизнеса">
+<meta property="og:description" content="Бухгалтерия, налоги, зарплата и отчётность на аутсорсе. Фиксированная цена, ответственность по договору, ответ за 2 часа.">
+<meta property="og:image" content="assets/img/logo.svg">
+
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/sections.css">
+
+<!-- Ставим класс до отрисовки: без JS блоки .reveal не прячутся -->
+<script>document.documentElement.classList.add('js');</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AccountingService",
+  "name": "Сальдо",
+  "description": "Бухгалтерское обслуживание, налоги, зарплата и управленческая отчётность на аутсорсе.",
+  "areaServed": "RU",
+  "telephone": "+7 495 000-00-00",
+  "email": "hello@saldo.example",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Пресненская наб., 12, офис 418",
+    "addressLocality": "Москва",
+    "addressCountry": "RU"
+  },
+  "openingHours": "Mo-Fr 09:00-19:00"
+}
+</script>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<!-- ====================================================== НАВИГАЦИЯ ====== -->
+<header class="nav" data-nav>
+  <div class="nav__inner">
+    <a class="nav__brand" href="#top">
+      <img src="assets/img/logo.svg" alt="" width="22" height="22">
+      <span>Сальдо</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Основная навигация">
+      <a class="nav__link" href="#services" data-nav-link data-i18n="nav.services">Услуги</a>
+      <a class="nav__link" href="#process" data-nav-link data-i18n="nav.process">Как работаем</a>
+      <a class="nav__link" href="#pricing" data-nav-link data-i18n="nav.pricing">Цены</a>
+      <a class="nav__link" href="#team" data-nav-link data-i18n="nav.team">Команда</a>
+      <a class="nav__link" href="#faq" data-nav-link data-i18n="nav.faq">Вопросы</a>
+    </nav>
+
+    <div class="nav__side">
+      <div class="lang" role="group" data-i18n-attr="aria-label:nav.lang" aria-label="Язык интерфейса">
+        <button class="lang__btn" type="button" data-lang-btn="ru" aria-pressed="true">RU</button>
+        <button class="lang__btn" type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      </div>
+
+      <a class="btn btn--primary btn--sm nav__cta" href="#contact" data-i18n="nav.cta">Оставить заявку</a>
+
+      <button class="nav__burger" type="button" data-burger aria-expanded="false"
+              aria-controls="mobile-menu" data-i18n-attr="aria-label:nav.menu" aria-label="Меню">
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="nav__mobile" id="mobile-menu" data-mobile-menu>
+  <a href="#services" data-i18n="nav.services">Услуги</a>
+  <a href="#process" data-i18n="nav.process">Как работаем</a>
+  <a href="#pricing" data-i18n="nav.pricing">Цены</a>
+  <a href="#team" data-i18n="nav.team">Команда</a>
+  <a href="#faq" data-i18n="nav.faq">Вопросы</a>
+  <a href="#contact" data-i18n="nav.contacts">Контакты</a>
+</div>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- =========================================================== HERO ====== -->
+<section class="section hero">
+  <div class="glow glow--lg hero__glow-a"></div>
+  <div class="glow hero__glow-b"></div>
+  <div class="beam hero__beam"></div>
+
+  <div class="shell">
+    <div class="hero__content">
+      <h1 class="display">
+        <span data-i18n="hero.title1">Бухгалтерия,</span><br>
+        <span data-i18n="hero.title2">о которой вы просто</span><br>
+        <span class="accent" data-i18n="hero.title3">перестаёте думать</span>
+      </h1>
+
+      <p class="lead" data-i18n="hero.lead">Учёт, налоги, зарплата и отчётность под ключ. Мы отвечаем за сроки и за результат — вы занимаетесь бизнесом, а не сверкой платёжек в час ночи.</p>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#contact" data-i18n="hero.ctaPrimary">Оставить заявку</a>
+        <a class="btn btn--ghost" href="#process" data-i18n="hero.ctaSecondary">Как мы работаем</a>
+      </div>
+
+      <div class="hero__trust">
+        <p class="mono" data-i18n="hero.trustLabel">Работаем в ваших системах</p>
+        <ul class="hero__trust-list">
+          <li class="hero__trust-item">1С</li>
+          <li class="hero__trust-item">СБИС</li>
+          <li class="hero__trust-item">Контур</li>
+          <li class="hero__trust-item">МойСклад</li>
+          <li class="hero__trust-item">Тинькофф</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================== ЧИСЛА ====== -->
+<section class="section" style="padding-block: 0 var(--section-y);">
+  <div class="shell">
+    <div class="stats reveal">
+      <div class="stat">
+        <p class="stat__num" data-i18n="stats.s1num">12 лет</p>
+        <p class="stat__label" data-i18n="stats.s1label">на рынке бухгалтерского аутсорса</p>
+      </div>
+      <div class="stat">
+        <p class="stat__num" data-i18n="stats.s2num">400+</p>
+        <p class="stat__label" data-i18n="stats.s2label">компаний и ИП на обслуживании</p>
+      </div>
+      <div class="stat">
+        <p class="stat__num" data-i18n="stats.s3num">0 ₽</p>
+        <p class="stat__label" data-i18n="stats.s3label">штрафов по нашей вине за 2025 год</p>
+      </div>
+      <div class="stat">
+        <p class="stat__num" data-i18n="stats.s4num">2 часа</p>
+        <p class="stat__label" data-i18n="stats.s4label">среднее время ответа в рабочий день</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================== О НАС ====== -->
+<section class="section section--soft about" id="about">
+  <div class="glow about__glow"></div>
+
+  <div class="shell">
+    <div class="about__grid">
+      <div class="about__aside reveal">
+        <span class="chip-label" data-i18n="about.label">О нас</span>
+
+        <div class="card founder">
+          <div class="founder__avatar">
+            <img src="assets/img/avatar-1.svg" alt="" width="62" height="62">
+          </div>
+          <div>
+            <p class="founder__name" data-i18n="about.founderName">Ирина Соколова</p>
+            <p class="founder__role" data-i18n="about.founderRole">Основатель «Сальдо»</p>
+          </div>
+          <img class="founder__mark" src="assets/img/logo.svg" alt="" width="30" height="30">
+        </div>
+      </div>
+
+      <p class="about__statement reveal" data-reveal-index="1">
+        <span data-i18n="about.statement1">«Сальдо» — это бухгалтерия, которая берёт на себя</span>
+        <span class="accent" data-i18n="about.statementAccent">ответственность</span><span data-i18n="about.statement2">, а не только отчётность.</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================= УСЛУГИ ====== -->
+<section class="section services" id="services">
+  <div class="shell">
+    <div class="section-head">
+      <div class="section-head__text reveal">
+        <span class="chip-label" data-i18n="services.label">Услуги</span>
+        <h2 class="h2" data-i18n="services.title">Что мы закрываем</h2>
+        <p class="lead" data-i18n="services.lead">Шесть направлений, которые вместе дают полный контур учёта. Можно взять всё сразу или только то, что болит.</p>
+      </div>
+    </div>
+
+    <div class="services__grid">
+
+      <article class="card card--hover service reveal" data-reveal-index="0">
+        <span class="service__num">01</span>
+        <h3 class="h3 service__title" data-i18n="services.s1title">Бухгалтерское обслуживание</h3>
+        <p class="service__desc" data-i18n="services.s1desc">Ведём учёт целиком: от первичных документов до готового баланса. Вы просто передаёте документы.</p>
+        <details class="service__details">
+          <summary data-i18n="services.more">Что входит</summary>
+          <ul class="ticks">
+            <li data-i18n="services.s1i1">Обработка и хранение первичных документов</li>
+            <li data-i18n="services.s1i2">Проводки, банк, касса, авансовые отчёты</li>
+            <li data-i18n="services.s1i3">Учёт основных средств и материалов</li>
+            <li data-i18n="services.s1i4">Сверки с контрагентами и с налоговой</li>
+            <li data-i18n="services.s1i5">Бухгалтерский баланс и отчёт о финрезультатах</li>
+            <li data-i18n="services.s1i6">Хранение архива и выгрузка по запросу</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="card card--hover service reveal" data-reveal-index="1">
+        <span class="service__num">02</span>
+        <h3 class="h3 service__title" data-i18n="services.s2title">Налоги и отчётность</h3>
+        <p class="service__desc" data-i18n="services.s2desc">Считаем налоги, сдаём отчётность в срок и сами общаемся с ФНС, когда приходят требования.</p>
+        <details class="service__details">
+          <summary data-i18n="services.more">Что входит</summary>
+          <ul class="ticks">
+            <li data-i18n="services.s2i1">Расчёт налогов на УСН, ОСНО, патенте и АУСН</li>
+            <li data-i18n="services.s2i2">Декларации и расчёты во все инстанции</li>
+            <li data-i18n="services.s2i3">Контроль сроков и платёжный календарь налогов</li>
+            <li data-i18n="services.s2i4">Ответы на требования и пояснения в ФНС</li>
+            <li data-i18n="services.s2i5">Сверка расчётов и работа с ЕНС</li>
+            <li data-i18n="services.s2i6">Подбор законного режима налогообложения</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="card card--hover service reveal" data-reveal-index="2">
+        <span class="service__num">03</span>
+        <h3 class="h3 service__title" data-i18n="services.s3title">Зарплата и кадры</h3>
+        <p class="service__desc" data-i18n="services.s3desc">Считаем зарплату до копейки, ведём кадровый документооборот и закрываем отчётность по сотрудникам.</p>
+        <details class="service__details">
+          <summary data-i18n="services.more">Что входит</summary>
+          <ul class="ticks">
+            <li data-i18n="services.s3i1">Расчёт зарплаты, аванса и премий</li>
+            <li data-i18n="services.s3i2">Отпускные, больничные, компенсации при увольнении</li>
+            <li data-i18n="services.s3i3">НДФЛ и страховые взносы</li>
+            <li data-i18n="services.s3i4">Приказы, трудовые договоры, кадровый ЭДО</li>
+            <li data-i18n="services.s3i5">Отчётность в СФР и ФНС по сотрудникам</li>
+            <li data-i18n="services.s3i6">Воинский учёт и работа с самозанятыми</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="card card--hover service reveal" data-reveal-index="0">
+        <span class="service__num">04</span>
+        <h3 class="h3 service__title" data-i18n="services.s4title">Восстановление учёта</h3>
+        <p class="service__desc" data-i18n="services.s4desc">Если учёт запущен, база не сходится или счёт заблокирован — приводим всё в порядок и снимаем последствия.</p>
+        <details class="service__details">
+          <summary data-i18n="services.more">Что входит</summary>
+          <ul class="ticks">
+            <li data-i18n="services.s4i1">Бесплатный аудит текущего состояния</li>
+            <li data-i18n="services.s4i2">Восстановление первички и регистров</li>
+            <li data-i18n="services.s4i3">Корректировочные и уточнённые декларации</li>
+            <li data-i18n="services.s4i4">Снятие блокировки расчётного счёта</li>
+            <li data-i18n="services.s4i5">Урегулирование задолженности перед ФНС</li>
+            <li data-i18n="services.s4i6">Фиксированная смета до начала работ</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="card card--hover service reveal" data-reveal-index="1">
+        <span class="service__num">05</span>
+        <h3 class="h3 service__title" data-i18n="services.s5title">Регистрация и сопровождение</h3>
+        <p class="service__desc" data-i18n="services.s5desc">Помогаем открыть бизнес правильно с первого дня и вносить изменения без походов по инстанциям.</p>
+        <details class="service__details">
+          <summary data-i18n="services.more">Что входит</summary>
+          <ul class="ticks">
+            <li data-i18n="services.s5i1">Регистрация ИП и ООО</li>
+            <li data-i18n="services.s5i2">Выбор системы налогообложения под модель бизнеса</li>
+            <li data-i18n="services.s5i3">Открытие расчётного счёта и выпуск ЭЦП</li>
+            <li data-i18n="services.s5i4">Изменения в ЕГРЮЛ, устав, смена директора</li>
+            <li data-i18n="services.s5i5">Подключение онлайн-кассы и ОФД</li>
+            <li data-i18n="services.s5i6">Ликвидация и реорганизация</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="card card--hover service reveal" data-reveal-index="2">
+        <span class="service__num">06</span>
+        <h3 class="h3 service__title" data-i18n="services.s6title">Управленческий учёт</h3>
+        <p class="service__desc" data-i18n="services.s6desc">Показываем не «как для налоговой», а как на самом деле: где деньги, на чём зарабатываете и что с этим делать.</p>
+        <details class="service__details">
+          <summary data-i18n="services.more">Что входит</summary>
+          <ul class="ticks">
+            <li data-i18n="services.s6i1">Отчёт о прибылях и убытках (P&amp;L)</li>
+            <li data-i18n="services.s6i2">Движение денег и платёжный календарь</li>
+            <li data-i18n="services.s6i3">Юнит-экономика по продуктам и каналам</li>
+            <li data-i18n="services.s6i4">Бюджет и разбор план-факт</li>
+            <li data-i18n="services.s6i5">Дашборд с ключевыми цифрами для собственника</li>
+            <li data-i18n="services.s6i6">Ежемесячная встреча с разбором цифр</li>
+          </ul>
+        </details>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================================================= КАК МЫ РАБОТАЕМ ====== -->
+<section class="section section--soft" id="process">
+  <div class="shell">
+    <div class="section-head">
+      <div class="section-head__text reveal">
+        <span class="chip-label" data-i18n="process.label">Как работаем</span>
+        <h2 class="h2" data-i18n="process.title">Четыре шага до спокойствия</h2>
+        <p class="lead" data-i18n="process.lead">Прозрачно с первого дня: вы всегда знаете, что происходит с вашим учётом и сколько это стоит.</p>
+      </div>
+    </div>
+
+    <ol class="steps">
+      <li class="step reveal">
+        <div class="step__grid">
+          <span class="step__num">01</span>
+          <div class="step__body">
+            <h3 class="h3" data-i18n="process.p1title">Бесплатный аудит</h3>
+            <p class="step__meta" data-i18n="process.p1meta">1–2 дня</p>
+          </div>
+          <div class="step__desc-col">
+            <p class="step__desc" data-i18n="process.p1desc">Смотрим текущее состояние учёта, находим риски, пропущенные сроки и лишние налоги. Показываем результат честно — даже если выяснится, что у вас всё в порядке.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="step reveal">
+        <div class="step__grid">
+          <span class="step__num">02</span>
+          <div class="step__body">
+            <h3 class="h3" data-i18n="process.p2title">Смета и договор</h3>
+            <p class="step__meta" data-i18n="process.p2meta">1 день</p>
+          </div>
+          <div class="step__desc-col">
+            <p class="step__desc" data-i18n="process.p2desc">Фиксируем объём работ, цену и нашу ответственность в договоре. Никаких «доплатите за квартал» — стоимость меняется только при росте объёма, и мы предупреждаем заранее.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="step reveal">
+        <div class="step__grid">
+          <span class="step__num">03</span>
+          <div class="step__body">
+            <h3 class="h3" data-i18n="process.p3title">Передача дел</h3>
+            <p class="step__meta" data-i18n="process.p3meta">3–5 дней</p>
+          </div>
+          <div class="step__desc-col">
+            <p class="step__desc" data-i18n="process.p3desc">Забираем базу и документы у прежнего бухгалтера, настраиваем обмен и доступы. Подписываем акт приёма-передачи, чтобы зоны ответственности были чёткими.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="step reveal">
+        <div class="step__grid">
+          <span class="step__num">04</span>
+          <div class="step__body">
+            <h3 class="h3" data-i18n="process.p4title">Работа и отчётность</h3>
+            <p class="step__meta" data-i18n="process.p4meta">Постоянно</p>
+          </div>
+          <div class="step__desc-col">
+            <p class="step__desc" data-i18n="process.p4desc">Ведём учёт, сдаём отчётность, отвечаем на требования. Раз в месяц созваниваемся и разбираем цифры на человеческом языке.</p>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- =========================================================== ЦЕНЫ ====== -->
+<section class="section pricing" id="pricing">
+  <div class="glow pricing__glow"></div>
+
+  <div class="shell">
+    <div class="section-head">
+      <div class="section-head__text reveal">
+        <span class="chip-label" data-i18n="pricing.label">Цены</span>
+        <h2 class="h2" data-i18n="pricing.title">Фиксированная стоимость</h2>
+        <p class="lead" data-i18n="pricing.lead">Цена зависит от формы бизнеса и объёма операций, а не от настроения. Всё, что в тарифе, уже включено.</p>
+      </div>
+
+      <div class="toggle reveal" role="group" data-i18n-attr="aria-label:pricing.entityLabel" aria-label="Форма бизнеса">
+        <button class="toggle__btn" type="button" data-entity="ip" aria-pressed="true" data-i18n="pricing.entityIp">ИП</button>
+        <button class="toggle__btn" type="button" data-entity="ooo" aria-pressed="false" data-i18n="pricing.entityOoo">ООО</button>
+      </div>
+    </div>
+
+    <div class="pricing__grid">
+
+      <article class="card plan reveal" data-reveal-index="0">
+        <div>
+          <h3 class="plan__name" data-i18n="pricing.p1name">Старт</h3>
+          <p class="plan__for" data-i18n="pricing.p1for">Для небольшого бизнеса без сотрудников или с парой человек</p>
+        </div>
+        <p class="plan__price">
+          <span data-plan="0">6 900 ₽</span>
+          <span class="plan__period" data-i18n="pricing.period">/ мес</span>
+        </p>
+        <ul class="ticks">
+          <li data-i18n="pricing.p1i1">До 30 операций в месяц</li>
+          <li data-i18n="pricing.p1i2">Одна система налогообложения</li>
+          <li data-i18n="pricing.p1i3">Вся обязательная отчётность</li>
+          <li data-i18n="pricing.p1i4">Зарплата до 2 сотрудников</li>
+          <li data-i18n="pricing.p1i5">Личный бухгалтер в чате</li>
+          <li data-i18n="pricing.p1i6">Ответ в течение рабочего дня</li>
+        </ul>
+        <a class="btn btn--ghost btn--block" href="#contact" data-i18n="pricing.choose">Выбрать тариф</a>
+      </article>
+
+      <article class="card card--featured plan reveal" data-reveal-index="1">
+        <span class="plan__badge" data-i18n="pricing.badge">Выбирают чаще</span>
+        <div>
+          <h3 class="plan__name" data-i18n="pricing.p2name">Бизнес</h3>
+          <p class="plan__for" data-i18n="pricing.p2for">Для растущей компании со штатом и регулярными сделками</p>
+        </div>
+        <p class="plan__price">
+          <span data-plan="1">14 900 ₽</span>
+          <span class="plan__period" data-i18n="pricing.period">/ мес</span>
+        </p>
+        <ul class="ticks">
+          <li data-i18n="pricing.p2i1">До 120 операций в месяц</li>
+          <li data-i18n="pricing.p2i2">Зарплата и кадры до 15 сотрудников</li>
+          <li data-i18n="pricing.p2i3">Ответы на требования ФНС</li>
+          <li data-i18n="pricing.p2i4">Сверки с контрагентами</li>
+          <li data-i18n="pricing.p2i5">Управленческий P&amp;L раз в месяц</li>
+          <li data-i18n="pricing.p2i6">Ответ в течение 2 часов</li>
+        </ul>
+        <a class="btn btn--primary btn--block" href="#contact" data-i18n="pricing.choose">Выбрать тариф</a>
+      </article>
+
+      <article class="card plan reveal" data-reveal-index="2">
+        <div>
+          <h3 class="plan__name" data-i18n="pricing.p3name">Полный аутсорс</h3>
+          <p class="plan__for" data-i18n="pricing.p3for">Замена штатной бухгалтерии целиком, включая финансовую функцию</p>
+        </div>
+        <p class="plan__price">
+          <span data-plan="2">29 900 ₽</span>
+          <span class="plan__period" data-i18n="pricing.period">/ мес</span>
+        </p>
+        <ul class="ticks">
+          <li data-i18n="pricing.p3i1">Без лимита операций и сотрудников</li>
+          <li data-i18n="pricing.p3i2">ВЭД и валютный контроль</li>
+          <li data-i18n="pricing.p3i3">Налоговое планирование</li>
+          <li data-i18n="pricing.p3i4">Представление интересов в ФНС</li>
+          <li data-i18n="pricing.p3i5">Финансовый директор на part-time</li>
+          <li data-i18n="pricing.p3i6">Ответ в течение 30 минут</li>
+        </ul>
+        <a class="btn btn--ghost btn--block" href="#contact" data-i18n="pricing.choose">Выбрать тариф</a>
+      </article>
+
+    </div>
+
+    <div class="card pricing__note reveal">
+      <div>
+        <h3 class="h3" data-i18n="pricing.noteTitle">Нестандартный случай?</h3>
+        <p class="text-muted" style="margin-top: 8px;" data-i18n="pricing.noteText">Несколько юрлиц, маркетплейсы, производство или ВЭД — считаем индивидуально после бесплатного аудита.</p>
+      </div>
+      <a class="btn btn--ghost" href="#contact" data-i18n="pricing.noteCta">Запросить расчёт</a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== КОМАНДА ====== -->
+<section class="section section--soft team" id="team">
+  <div class="glow team__glow"></div>
+
+  <div class="shell">
+    <div class="section-head">
+      <div class="section-head__text reveal">
+        <span class="chip-label" data-i18n="team.label">Команда</span>
+        <h2 class="h2" data-i18n="team.title">Люди, которые ведут ваш учёт</h2>
+        <p class="lead" data-i18n="team.lead">Не безымянный колл-центр. У каждого клиента есть конкретный бухгалтер, которого можно назвать по имени.</p>
+      </div>
+    </div>
+
+    <!-- Развёрнутая карточка основателя -->
+    <div class="person-bento">
+      <article class="card person-photo reveal">
+        <img src="assets/img/avatar-1.svg" alt="" width="240" height="240">
+        <div class="person-photo__caption">
+          <p class="person-photo__name" data-i18n="team.m1name">Ирина Соколова</p>
+          <p class="person-photo__role" data-i18n="team.m1role">Основатель, главный бухгалтер</p>
+        </div>
+      </article>
+
+      <article class="card person-facts reveal" data-reveal-index="1">
+        <div class="person-facts__chips">
+          <div class="chip-fact">
+            <p class="chip-fact__key" data-i18n="team.expLabel">Опыт</p>
+            <p class="chip-fact__val" data-i18n="team.m1exp">18 лет</p>
+          </div>
+          <div class="chip-fact">
+            <p class="chip-fact__key" data-i18n="team.specLabel">Специализация</p>
+            <p class="chip-fact__val" data-i18n="team.m1spec">ОСНО, НДС, ВЭД</p>
+          </div>
+          <div class="chip-fact">
+            <p class="chip-fact__key" data-i18n="team.certLabel">Аттестат</p>
+            <p class="chip-fact__val" data-i18n="team.m1cert">ИПБ России, ДипИФР</p>
+          </div>
+        </div>
+        <p class="person-facts__bio" data-i18n="team.m1bio">Начинала бухгалтером на производстве, прошла четыре выездные проверки без доначислений. Основала «Сальдо» в 2014 году, потому что устала объяснять клиентам чужие ошибки.</p>
+      </article>
+
+      <article class="card person-quote reveal" data-reveal-index="2">
+        <p class="person-quote__mark" aria-hidden="true">&#8220;</p>
+        <blockquote class="person-quote__text" data-i18n="team.m1quote">«Хороший учёт — это когда собственник спит спокойно, а не когда красиво выглядит отчёт»</blockquote>
+        <div class="person-quote__foot">
+          <p class="mono" data-i18n="team.specLabel">Специализация</p>
+          <p data-i18n="team.m1spec">ОСНО, НДС, ВЭД</p>
+        </div>
+      </article>
+
+      <article class="card person-meters reveal" data-reveal-index="3">
+        <p class="mono" data-i18n="team.metersLabel">Подход к работе</p>
+
+        <div class="meter-row">
+          <div class="meter-row__labels">
+            <span data-i18n="team.m1meter1a">Скорость</span>
+            <span data-i18n="team.m1meter1b">Глубина</span>
+          </div>
+          <div class="meter" style="--meter-fill: 72%;">
+            <span class="meter__fill"></span>
+            <span class="meter__thumb"></span>
+          </div>
+        </div>
+
+        <div class="meter-row">
+          <div class="meter-row__labels">
+            <span data-i18n="team.m1meter2a">Форма</span>
+            <span data-i18n="team.m1meter2b">Суть</span>
+          </div>
+          <div class="meter" style="--meter-fill: 86%;">
+            <span class="meter__fill"></span>
+            <span class="meter__thumb"></span>
+          </div>
+        </div>
+
+        <div class="meter-row">
+          <div class="meter-row__labels">
+            <span data-i18n="team.m1meter3a">Осторожность</span>
+            <span data-i18n="team.m1meter3b">Оптимизация</span>
+          </div>
+          <div class="meter" style="--meter-fill: 38%;">
+            <span class="meter__fill"></span>
+            <span class="meter__thumb"></span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Остальная команда -->
+    <div class="team__rest">
+
+      <article class="card card--hover mate reveal" data-reveal-index="0">
+        <div class="mate__top">
+          <div class="mate__avatar">
+            <img src="assets/img/avatar-2.svg" alt="" width="64" height="64">
+          </div>
+          <div>
+            <p class="mate__name" data-i18n="team.m2name">Дмитрий Ковалёв</p>
+            <p class="mate__role" data-i18n="team.m2role">Налоговый консультант</p>
+          </div>
+        </div>
+        <dl class="mate__facts">
+          <div class="mate__fact">
+            <dt data-i18n="team.expLabel">Опыт</dt>
+            <dd data-i18n="team.m2exp">12 лет</dd>
+          </div>
+          <div class="mate__fact">
+            <dt data-i18n="team.specLabel">Специализация</dt>
+            <dd data-i18n="team.m2spec">Споры с ФНС, проверки</dd>
+          </div>
+        </dl>
+        <blockquote class="mate__quote" data-i18n="team.m2quote">«Требование из налоговой — это не приговор, а переписка. Важно отвечать вовремя и по существу»</blockquote>
+      </article>
+
+      <article class="card card--hover mate reveal" data-reveal-index="1">
+        <div class="mate__top">
+          <div class="mate__avatar">
+            <img src="assets/img/avatar-3.svg" alt="" width="64" height="64">
+          </div>
+          <div>
+            <p class="mate__name" data-i18n="team.m3name">Анна Мельник</p>
+            <p class="mate__role" data-i18n="team.m3role">Руководитель расчётной группы</p>
+          </div>
+        </div>
+        <dl class="mate__facts">
+          <div class="mate__fact">
+            <dt data-i18n="team.expLabel">Опыт</dt>
+            <dd data-i18n="team.m3exp">9 лет</dd>
+          </div>
+          <div class="mate__fact">
+            <dt data-i18n="team.specLabel">Специализация</dt>
+            <dd data-i18n="team.m3spec">Зарплата, кадры, СФР</dd>
+          </div>
+        </dl>
+        <blockquote class="mate__quote" data-i18n="team.m3quote">«Зарплата должна приходить в срок и до копейки. Всё остальное — детали моей работы»</blockquote>
+      </article>
+
+      <article class="card card--hover mate reveal" data-reveal-index="2">
+        <div class="mate__top">
+          <div class="mate__avatar">
+            <img src="assets/img/avatar-4.svg" alt="" width="64" height="64">
+          </div>
+          <div>
+            <p class="mate__name" data-i18n="team.m4name">Павел Ершов</p>
+            <p class="mate__role" data-i18n="team.m4role">Управленческий учёт</p>
+          </div>
+        </div>
+        <dl class="mate__facts">
+          <div class="mate__fact">
+            <dt data-i18n="team.expLabel">Опыт</dt>
+            <dd data-i18n="team.m4exp">11 лет</dd>
+          </div>
+          <div class="mate__fact">
+            <dt data-i18n="team.specLabel">Специализация</dt>
+            <dd data-i18n="team.m4spec">P&amp;L, cash flow, юнит-экономика</dd>
+          </div>
+        </dl>
+        <blockquote class="mate__quote" data-i18n="team.m4quote">«Цифры не управляют бизнесом. Им управляют люди — если цифрам можно верить»</blockquote>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================= ОТЗЫВЫ ====== -->
+<section class="section" id="reviews">
+  <div class="shell">
+    <div class="section-head">
+      <div class="section-head__text reveal">
+        <span class="chip-label" data-i18n="reviews.label">Отзывы</span>
+        <h2 class="h2" data-i18n="reviews.title">Что говорят клиенты</h2>
+        <p class="lead" data-i18n="reviews.lead">Три истории из тех, что мы можем публиковать с согласия клиентов.</p>
+      </div>
+    </div>
+
+    <div class="reviews__grid">
+      <article class="card card--hover review reveal" data-reveal-index="0">
+        <blockquote class="review__text" data-i18n="reviews.r1text">«Перешли в «Сальдо» после того, как прежний бухгалтер пропустил срок и нам заблокировали счёт. За месяц восстановили учёт, блокировку сняли, сдали всё, что висело. С тех пор — ни одного сюрприза».</blockquote>
+        <div class="review__foot">
+          <p class="review__name" data-i18n="reviews.r1name">Марина Гущина</p>
+          <p class="review__co" data-i18n="reviews.r1co">Основатель, дизайн-студия «Форма»</p>
+        </div>
+      </article>
+
+      <article class="card card--hover review reveal" data-reveal-index="1">
+        <blockquote class="review__text" data-i18n="reviews.r2text">«Мне важно понимать цифры, а не просто получать пачку отчётов. Раз в месяц садимся и разбираем P&amp;L. Впервые за пять лет я реально знаю, на каком направлении зарабатываю, а какое тяну на себе».</blockquote>
+        <div class="review__foot">
+          <p class="review__name" data-i18n="reviews.r2name">Артём Лазарев</p>
+          <p class="review__co" data-i18n="reviews.r2co">Генеральный директор, Nordwell</p>
+        </div>
+      </article>
+
+      <article class="card card--hover review reveal" data-reveal-index="2">
+        <blockquote class="review__text" data-i18n="reviews.r3text">«15 человек в штате, часть на удалёнке в разных регионах, вечные больничные и отпуска. Зарплата и кадры полностью на «Сальдо» — я про это просто не думаю».</blockquote>
+        <div class="review__foot">
+          <p class="review__name" data-i18n="reviews.r3name">Сергей Дёмин</p>
+          <p class="review__co" data-i18n="reviews.r3co">Операционный директор, Технобыт</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ FAQ ====== -->
+<section class="section section--soft" id="faq">
+  <div class="shell">
+    <div class="faq__grid">
+      <div class="reveal">
+        <span class="chip-label" data-i18n="faq.label">Вопросы</span>
+        <h2 class="h2" style="margin-top: 26px;" data-i18n="faq.title">Что спрашивают чаще всего</h2>
+        <p class="lead" style="margin-top: 20px;" data-i18n="faq.lead">Не нашли свой вопрос? Напишите — ответим по-человечески, без ссылок на статьи кодекса.</p>
+      </div>
+
+      <div class="faq__list reveal" data-reveal-index="1">
+        <details class="disclosure">
+          <summary>
+            <span data-i18n="faq.q1">Как проходит переход от текущего бухгалтера?</span>
+            <span class="disclosure__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="disclosure__body"><p data-i18n="faq.a1">Обычно 3–5 дней. Мы забираем базу и документы, делаем аудит, фиксируем состояние учёта на дату передачи и подписываем акт приёма-передачи. Это важно: акт разделяет ответственность, и за прошлые периоды отвечает тот, кто их вёл. Участие с вашей стороны — одно письмо прежнему бухгалтеру.</p></div>
+        </details>
+
+        <details class="disclosure">
+          <summary>
+            <span data-i18n="faq.q2">Кто отвечает, если из-за ошибки придёт штраф?</span>
+            <span class="disclosure__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="disclosure__body"><p data-i18n="faq.a2">Мы. Ответственность прописана в договоре: штрафы и пени, возникшие по нашей вине, компенсируем. Профессиональная ответственность застрахована на 5 млн ₽. За периоды до начала обслуживания мы не отвечаем, но помогаем разобраться с последствиями.</p></div>
+        </details>
+
+        <details class="disclosure">
+          <summary>
+            <span data-i18n="faq.q3">Работаете в моей 1С или нужна ваша?</span>
+            <span class="disclosure__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="disclosure__body"><p data-i18n="faq.a3">Как удобнее вам. Можем подключиться к вашей базе по RDP или через облако, можем развернуть 1С:Фреш на нашей стороне и дать вам доступ. База в любом случае остаётся вашей: при расторжении договора выгружаем всё в течение трёх дней.</p></div>
+        </details>
+
+        <details class="disclosure">
+          <summary>
+            <span data-i18n="faq.q4">Что если у меня совсем нет документов за прошлый период?</span>
+            <span class="disclosure__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="disclosure__body"><p data-i18n="faq.a4">Это восстановление учёта, и это решаемо. Сначала бесплатный аудит: смотрим, что есть, что запрашивать у банка и контрагентов, какие отчёты придётся уточнять. После аудита даём фиксированную смету — без «плюс-минус по ходу дела».</p></div>
+        </details>
+
+        <details class="disclosure">
+          <summary>
+            <span data-i18n="faq.q5">Можно сначала попробовать, а потом решить?</span>
+            <span class="disclosure__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="disclosure__body"><p data-i18n="faq.a5">Да. Первичная консультация и аудит бесплатны. Первый месяц обслуживания можно расторгнуть в любой день без штрафов и удержаний — мы отдаём всё, что успели сделать. Долгосрочный договор на старте не требуется.</p></div>
+        </details>
+
+        <details class="disclosure">
+          <summary>
+            <span data-i18n="faq.q6">Как быстро вы отвечаете?</span>
+            <span class="disclosure__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="disclosure__body"><p data-i18n="faq.a6">В рабочее время: до конца дня на тарифе «Старт», в течение 2 часов на «Бизнесе» и в течение 30 минут на «Полном аутсорсе». Срочные вопросы по требованиям ФНС и блокировкам берём в работу вне очереди на любом тарифе.</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================ ОБРАТНАЯ СВЯЗЬ ====== -->
+<section class="section contact" id="contact">
+  <div class="glow contact__glow"></div>
+
+  <div class="shell">
+    <div class="contact__grid">
+
+      <div class="contact__aside reveal">
+        <div>
+          <span class="chip-label" data-i18n="contact.label">Обратная связь</span>
+          <h2 class="h2" style="margin-top: 26px;" data-i18n="contact.title">Расскажите про свой бизнес</h2>
+          <p class="lead" style="margin-top: 20px;" data-i18n="contact.lead">Ответим в течение рабочего дня, зададим несколько уточняющих вопросов и предложим бесплатный аудит. Без навязчивых звонков.</p>
+        </div>
+
+        <div class="contact__list">
+          <div class="contact__item">
+            <p class="mono" data-i18n="contact.phoneLabel">Телефон</p>
+            <a href="tel:+74950000000">+7 495 000-00-00</a>
+          </div>
+          <div class="contact__item">
+            <p class="mono" data-i18n="contact.emailLabel">Почта</p>
+            <a href="mailto:hello@saldo.example">hello@saldo.example</a>
+          </div>
+          <div class="contact__item">
+            <p class="mono" data-i18n="contact.addressLabel">Офис</p>
+            <p data-i18n="contact.addressValue">Москва, Пресненская наб., 12, офис 418</p>
+          </div>
+          <div class="contact__item">
+            <p class="mono" data-i18n="contact.hoursLabel">Часы работы</p>
+            <p data-i18n="contact.hoursValue">Пн–Пт, 09:00–19:00 МСК</p>
+          </div>
+        </div>
+      </div>
+
+      <form class="card form reveal" data-reveal-index="1" data-form novalidate>
+        <div class="form__grid">
+          <div class="form__row">
+            <div class="field">
+              <label class="field__label" for="f-name" data-i18n="contact.fName">Как вас зовут</label>
+              <input class="field__control" id="f-name" name="name" type="text" autocomplete="name"
+                     placeholder="Иван Петров" data-i18n-attr="placeholder:contact.fNamePh">
+              <p class="field__error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="f-phone" data-i18n="contact.fPhone">Телефон</label>
+              <input class="field__control" id="f-phone" name="phone" type="tel" autocomplete="tel"
+                     placeholder="+7 900 000-00-00" data-i18n-attr="placeholder:contact.fPhonePh">
+              <p class="field__error" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="form__row">
+            <div class="field">
+              <label class="field__label" for="f-email" data-i18n="contact.fEmail">Почта</label>
+              <input class="field__control" id="f-email" name="email" type="email" autocomplete="email"
+                     placeholder="you@company.ru" data-i18n-attr="placeholder:contact.fEmailPh">
+              <p class="field__error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="f-entity" data-i18n="contact.fType">Форма бизнеса</label>
+              <select class="field__control" id="f-entity" name="entity">
+                <option value="" data-i18n="contact.fTypeOpt0">Выберите вариант</option>
+                <option value="ip" data-i18n="contact.fTypeOpt1">ИП</option>
+                <option value="ooo" data-i18n="contact.fTypeOpt2">ООО</option>
+                <option value="self" data-i18n="contact.fTypeOpt3">Самозанятый</option>
+                <option value="none" data-i18n="contact.fTypeOpt4">Ещё не зарегистрирован</option>
+              </select>
+              <p class="field__error" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="f-message" data-i18n="contact.fMsg">Что нужно</label>
+            <textarea class="field__control" id="f-message" name="message"
+                      placeholder="Например: ООО на УСН, 8 сотрудников, нужен полный учёт с сентября"
+                      data-i18n-attr="placeholder:contact.fMsgPh"></textarea>
+            <p class="field__error" role="alert"></p>
+          </div>
+
+          <div class="form__foot">
+            <label class="checkbox">
+              <input type="checkbox" name="consent">
+              <span>
+                <span data-i18n="contact.fConsent">Согласен на обработку персональных данных и ознакомлен с политикой конфиденциальности</span>
+                <span class="field__error" role="alert"></span>
+              </span>
+            </label>
+
+            <button class="btn btn--primary btn--block" type="submit" data-i18n="contact.submit">Отправить заявку</button>
+
+            <p class="mono" style="text-transform: none; letter-spacing: .02em; line-height: 1.6;" data-i18n="contact.formNote">Нажимая кнопку, вы не берёте на себя никаких обязательств — это просто заявка на разговор.</p>
+          </div>
+        </div>
+
+        <div class="form__success" data-form-success>
+          <div class="form__success-icon" aria-hidden="true">✓</div>
+          <h3 class="h3" data-i18n="contact.okTitle">Заявка отправлена</h3>
+          <p class="text-muted" data-i18n="contact.okText">Спасибо! Мы свяжемся с вами в течение рабочего дня.</p>
+          <button class="btn btn--ghost btn--sm" type="button" data-form-again data-i18n="contact.okAgain">Отправить ещё одну</button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ========================================================== ФУТЕР ====== -->
+<footer class="footer">
+  <div class="shell">
+    <div class="footer__grid">
+      <div class="footer__brand-col">
+        <div class="footer__brand">
+          <img src="assets/img/logo.svg" alt="" width="24" height="24">
+          <span>Сальдо</span>
+        </div>
+        <p class="footer__about" data-i18n="footer.about">Бухгалтерское обслуживание бизнеса с 2014 года. Учёт, налоги, зарплата и управленческая отчётность на аутсорсе.</p>
+      </div>
+
+      <div class="footer__col">
+        <h3 data-i18n="footer.colNav">Разделы</h3>
+        <ul>
+          <li><a href="#services" data-i18n="nav.services">Услуги</a></li>
+          <li><a href="#process" data-i18n="nav.process">Как работаем</a></li>
+          <li><a href="#pricing" data-i18n="nav.pricing">Цены</a></li>
+          <li><a href="#team" data-i18n="nav.team">Команда</a></li>
+          <li><a href="#faq" data-i18n="nav.faq">Вопросы</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h3 data-i18n="footer.colLegal">Документы</h3>
+        <ul>
+          <li><a href="#contact" data-i18n="footer.privacy">Политика конфиденциальности</a></li>
+          <li><a href="#contact" data-i18n="footer.terms">Договор оферты</a></li>
+          <li><a href="#contact" data-i18n="footer.requisites">Реквизиты</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p data-i18n="footer.copyright">© 2026 ООО «Сальдо». Все права защищены.</p>
+      <p data-i18n="footer.disclaimer">Данные на сайте демонстрационные.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/content.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

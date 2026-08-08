@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="presentation">
+  <defs>
+    <radialGradient id="a4bg" cx="82%" cy="26%" r="115%">
+      <stop offset="0" stop-color="#5289d4"/>
+      <stop offset="44%" stop-color="#1a3f80"/>
+      <stop offset="100%" stop-color="#08152c"/>
+    </radialGradient>
+    <linearGradient id="a4rim" x1="1" y1=".25" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9f1ff" stop-opacity=".94"/>
+      <stop offset="44%" stop-color="#96baff" stop-opacity=".48"/>
+      <stop offset="100%" stop-color="#96baff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="240" height="240" fill="url(#a4bg)"/>
+
+  <g fill="#02060e">
+    <path d="M103 100h34v58h-34z"/>
+    <path d="M2 240c10-56 56-90 118-90s108 34 118 90Z"/>
+    <ellipse cx="120" cy="79" rx="43" ry="47"/>
+  </g>
+
+  <path d="M120 32c24 0 43 21 43 47 0 19-9 36-23 44" fill="none" stroke="url(#a4rim)" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M136 152c54 6 92 38 102 88" fill="none" stroke="url(#a4rim)" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

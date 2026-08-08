@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="presentation">
+  <defs>
+    <radialGradient id="a2bg" cx="78%" cy="14%" r="112%">
+      <stop offset="0" stop-color="#5b93df"/>
+      <stop offset="42%" stop-color="#1e4589"/>
+      <stop offset="100%" stop-color="#091730"/>
+    </radialGradient>
+    <linearGradient id="a2rim" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef4ff" stop-opacity=".96"/>
+      <stop offset="42%" stop-color="#9dc0ff" stop-opacity=".5"/>
+      <stop offset="100%" stop-color="#9dc0ff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="240" height="240" fill="url(#a2bg)"/>
+
+  <g fill="#030710">
+    <path d="M103 100h34v58h-34z"/>
+    <path d="M2 240c10-56 56-90 118-90s108 34 118 90Z"/>
+    <ellipse cx="120" cy="78" rx="42" ry="47"/>
+  </g>
+
+  <!-- Контровой свет по правому краю -->
+  <path d="M120 31c23 0 42 21 42 47 0 19-9 36-23 44" fill="none" stroke="url(#a2rim)" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M136 152c54 6 92 38 102 88" fill="none" stroke="url(#a2rim)" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" role="img" aria-label="Saldo">
+  <defs>
+    <linearGradient id="lg" x1="16" y1="3" x2="16" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#9dc0ff"/>
+    </linearGradient>
+  </defs>
+  <path d="M16 4 L27 28" stroke="url(#lg)" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M16 4 L5 28" stroke="url(#lg)" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M16 13 L16 28" stroke="url(#lg)" stroke-width="2.1" stroke-linecap="round" opacity=".65"/>
+</svg>

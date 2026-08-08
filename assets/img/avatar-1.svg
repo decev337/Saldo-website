@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="presentation">
+  <defs>
+    <!-- Фон не уходит в чёрный: иначе тёмный силуэт сливается с краями кадра -->
+    <radialGradient id="a1bg" cx="24%" cy="12%" r="112%">
+      <stop offset="0" stop-color="#69a0e8"/>
+      <stop offset="42%" stop-color="#255098"/>
+      <stop offset="100%" stop-color="#0b1c38"/>
+    </radialGradient>
+    <linearGradient id="a1rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2f7ff" stop-opacity=".98"/>
+      <stop offset="42%" stop-color="#a9c8ff" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#a9c8ff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="240" height="240" fill="url(#a1bg)"/>
+
+  <!-- Силуэт: шея, плечи и голова одним цветом — фигуры сливаются без швов -->
+  <g fill="#040810">
+    <path d="M103 100h34v58h-34z"/>
+    <path d="M2 240c10-56 56-90 118-90s108 34 118 90Z"/>
+    <ellipse cx="120" cy="78" rx="41" ry="48"/>
+  </g>
+
+  <!-- Контровой свет по левому краю -->
+  <path d="M120 30c-23 0-41 21-41 48 0 19 9 36 23 44" fill="none" stroke="url(#a1rim)" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M104 152c-54 6-92 38-102 88" fill="none" stroke="url(#a1rim)" stroke-width="4.5" stroke-linecap="round"/>
+</svg>
