@@ -7,10 +7,18 @@
 <meta name="description" content="Бухгалтерия, налоги, зарплата и отчётность на аутсорсе. Фиксированная цена, ответственность по договору, ответ за 2 часа.">
 <meta name="theme-color" content="#000000">
 
+<!-- og:url и og:image должны быть абсолютными — относительный путь соцсети
+     не резолвят. При переезде на свой домен поменяйте оба адреса. -->
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://decev337.github.io/Saldo-website/">
 <meta property="og:title" content="Сальдо — бухгалтерское обслуживание бизнеса">
 <meta property="og:description" content="Бухгалтерия, налоги, зарплата и отчётность на аутсорсе. Фиксированная цена, ответственность по договору, ответ за 2 часа.">
-<meta property="og:image" content="assets/img/logo.svg">
+<meta property="og:image" content="https://decev337.github.io/Saldo-website/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_MD">
+
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
 
@@ -31,16 +39,16 @@
   "@type": "AccountingService",
   "name": "Сальдо",
   "description": "Бухгалтерское обслуживание, налоги, зарплата и управленческая отчётность на аутсорсе.",
-  "areaServed": "RU",
-  "telephone": "+7 495 000-00-00",
+  "areaServed": "MD",
+  "telephone": "+373 22 000-000",
   "email": "hello@saldo.example",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Пресненская наб., 12, офис 418",
-    "addressLocality": "Москва",
-    "addressCountry": "RU"
+    "streetAddress": "bd. Ștefan cel Mare 148, of. 6",
+    "addressLocality": "Chișinău",
+    "addressCountry": "MD"
   },
-  "openingHours": "Mo-Fr 09:00-19:00"
+  "openingHours": "Mo-Fr 09:00-18:00"
 }
 </script>
 </head>
@@ -117,10 +125,10 @@
         <p class="mono" data-i18n="hero.trustLabel">Работаем в ваших системах</p>
         <ul class="hero__trust-list">
           <li class="hero__trust-item">1С</li>
-          <li class="hero__trust-item">СБИС</li>
-          <li class="hero__trust-item">Контур</li>
-          <li class="hero__trust-item">МойСклад</li>
-          <li class="hero__trust-item">Тинькофф</li>
+          <li class="hero__trust-item">Universal Accounting</li>
+          <li class="hero__trust-item">MAIB</li>
+          <li class="hero__trust-item">Victoriabank</li>
+          <li class="hero__trust-item">OTP Bank</li>
         </ul>
       </div>
     </div>
@@ -137,10 +145,10 @@
       </div>
       <div class="stat">
         <p class="stat__num" data-i18n="stats.s2num">400+</p>
-        <p class="stat__label" data-i18n="stats.s2label">компаний и ИП на обслуживании</p>
+        <p class="stat__label" data-i18n="stats.s2label">компаний и предпринимателей на обслуживании</p>
       </div>
       <div class="stat">
-        <p class="stat__num" data-i18n="stats.s3num">0 ₽</p>
+        <p class="stat__num" data-i18n="stats.s3num">0 MDL</p>
         <p class="stat__label" data-i18n="stats.s3label">штрафов по нашей вине за 2025 год</p>
       </div>
       <div class="stat">
@@ -213,15 +221,15 @@
       <article class="card card--hover service reveal" data-reveal-index="1">
         <span class="service__num">02</span>
         <h3 class="h3 service__title" data-i18n="services.s2title">Налоги и отчётность</h3>
-        <p class="service__desc" data-i18n="services.s2desc">Считаем налоги, сдаём отчётность в срок и сами общаемся с ФНС, когда приходят требования.</p>
+        <p class="service__desc" data-i18n="services.s2desc">Считаем налоги, сдаём отчётность в срок и сами общаемся с SFS, когда приходят запросы.</p>
         <details class="service__details">
           <summary data-i18n="services.more">Что входит</summary>
           <ul class="ticks">
-            <li data-i18n="services.s2i1">Расчёт налогов на УСН, ОСНО, патенте и АУСН</li>
-            <li data-i18n="services.s2i2">Декларации и расчёты во все инстанции</li>
+            <li data-i18n="services.s2i1">Расчёт налогов на общем режиме, режиме для МСП и в IT Park</li>
+            <li data-i18n="services.s2i2">Декларации и отчёты во все инстанции</li>
             <li data-i18n="services.s2i3">Контроль сроков и платёжный календарь налогов</li>
-            <li data-i18n="services.s2i4">Ответы на требования и пояснения в ФНС</li>
-            <li data-i18n="services.s2i5">Сверка расчётов и работа с ЕНС</li>
+            <li data-i18n="services.s2i4">Ответы на запросы и пояснения в SFS</li>
+            <li data-i18n="services.s2i5">Учёт TVA, налоговые накладные и сверка с бюджетом</li>
             <li data-i18n="services.s2i6">Подбор законного режима налогообложения</li>
           </ul>
         </details>
@@ -230,16 +238,16 @@
       <article class="card card--hover service reveal" data-reveal-index="2">
         <span class="service__num">03</span>
         <h3 class="h3 service__title" data-i18n="services.s3title">Зарплата и кадры</h3>
-        <p class="service__desc" data-i18n="services.s3desc">Считаем зарплату до копейки, ведём кадровый документооборот и закрываем отчётность по сотрудникам.</p>
+        <p class="service__desc" data-i18n="services.s3desc">Считаем зарплату точно и в срок, ведём кадровый документооборот и закрываем отчётность по сотрудникам.</p>
         <details class="service__details">
           <summary data-i18n="services.more">Что входит</summary>
           <ul class="ticks">
             <li data-i18n="services.s3i1">Расчёт зарплаты, аванса и премий</li>
             <li data-i18n="services.s3i2">Отпускные, больничные, компенсации при увольнении</li>
-            <li data-i18n="services.s3i3">НДФЛ и страховые взносы</li>
-            <li data-i18n="services.s3i4">Приказы, трудовые договоры, кадровый ЭДО</li>
-            <li data-i18n="services.s3i5">Отчётность в СФР и ФНС по сотрудникам</li>
-            <li data-i18n="services.s3i6">Воинский учёт и работа с самозанятыми</li>
+            <li data-i18n="services.s3i3">Подоходный налог, взносы CNAS и CNAM</li>
+            <li data-i18n="services.s3i4">Приказы, трудовые договоры, кадровый документооборот</li>
+            <li data-i18n="services.s3i5">Отчётность по сотрудникам в SFS, CNAS и CNAM</li>
+            <li data-i18n="services.s3i6">Договоры с подрядчиками и независимыми исполнителями</li>
           </ul>
         </details>
       </article>
@@ -255,7 +263,7 @@
             <li data-i18n="services.s4i2">Восстановление первички и регистров</li>
             <li data-i18n="services.s4i3">Корректировочные и уточнённые декларации</li>
             <li data-i18n="services.s4i4">Снятие блокировки расчётного счёта</li>
-            <li data-i18n="services.s4i5">Урегулирование задолженности перед ФНС</li>
+            <li data-i18n="services.s4i5">Урегулирование задолженности перед SFS</li>
             <li data-i18n="services.s4i6">Фиксированная смета до начала работ</li>
           </ul>
         </details>
@@ -268,11 +276,11 @@
         <details class="service__details">
           <summary data-i18n="services.more">Что входит</summary>
           <ul class="ticks">
-            <li data-i18n="services.s5i1">Регистрация ИП и ООО</li>
+            <li data-i18n="services.s5i1">Регистрация ÎI и SRL</li>
             <li data-i18n="services.s5i2">Выбор системы налогообложения под модель бизнеса</li>
-            <li data-i18n="services.s5i3">Открытие расчётного счёта и выпуск ЭЦП</li>
-            <li data-i18n="services.s5i4">Изменения в ЕГРЮЛ, устав, смена директора</li>
-            <li data-i18n="services.s5i5">Подключение онлайн-кассы и ОФД</li>
+            <li data-i18n="services.s5i3">Открытие счёта в банке и электронная подпись</li>
+            <li data-i18n="services.s5i4">Изменения в госреестре ASP, устав, смена директора</li>
+            <li data-i18n="services.s5i5">Подключение и регистрация кассового аппарата</li>
             <li data-i18n="services.s5i6">Ликвидация и реорганизация</li>
           </ul>
         </details>
@@ -379,8 +387,8 @@
       </div>
 
       <div class="toggle reveal" role="group" data-i18n-attr="aria-label:pricing.entityLabel" aria-label="Форма бизнеса">
-        <button class="toggle__btn" type="button" data-entity="ip" aria-pressed="true" data-i18n="pricing.entityIp">ИП</button>
-        <button class="toggle__btn" type="button" data-entity="ooo" aria-pressed="false" data-i18n="pricing.entityOoo">ООО</button>
+        <button class="toggle__btn" type="button" data-entity="ii" aria-pressed="true" data-i18n="pricing.entityIp">ÎI</button>
+        <button class="toggle__btn" type="button" data-entity="srl" aria-pressed="false" data-i18n="pricing.entityOoo">SRL</button>
       </div>
     </div>
 
@@ -392,7 +400,7 @@
           <p class="plan__for" data-i18n="pricing.p1for">Для небольшого бизнеса без сотрудников или с парой человек</p>
         </div>
         <p class="plan__price">
-          <span data-plan="0">6 900 ₽</span>
+          <span data-plan="0">1 900 MDL</span>
           <span class="plan__period" data-i18n="pricing.period">/ мес</span>
         </p>
         <ul class="ticks">
@@ -413,13 +421,13 @@
           <p class="plan__for" data-i18n="pricing.p2for">Для растущей компании со штатом и регулярными сделками</p>
         </div>
         <p class="plan__price">
-          <span data-plan="1">14 900 ₽</span>
+          <span data-plan="1">3 900 MDL</span>
           <span class="plan__period" data-i18n="pricing.period">/ мес</span>
         </p>
         <ul class="ticks">
           <li data-i18n="pricing.p2i1">До 120 операций в месяц</li>
           <li data-i18n="pricing.p2i2">Зарплата и кадры до 15 сотрудников</li>
-          <li data-i18n="pricing.p2i3">Ответы на требования ФНС</li>
+          <li data-i18n="pricing.p2i3">Ответы на запросы SFS</li>
           <li data-i18n="pricing.p2i4">Сверки с контрагентами</li>
           <li data-i18n="pricing.p2i5">Управленческий P&amp;L раз в месяц</li>
           <li data-i18n="pricing.p2i6">Ответ в течение 2 часов</li>
@@ -433,14 +441,14 @@
           <p class="plan__for" data-i18n="pricing.p3for">Замена штатной бухгалтерии целиком, включая финансовую функцию</p>
         </div>
         <p class="plan__price">
-          <span data-plan="2">29 900 ₽</span>
+          <span data-plan="2">7 900 MDL</span>
           <span class="plan__period" data-i18n="pricing.period">/ мес</span>
         </p>
         <ul class="ticks">
           <li data-i18n="pricing.p3i1">Без лимита операций и сотрудников</li>
           <li data-i18n="pricing.p3i2">ВЭД и валютный контроль</li>
           <li data-i18n="pricing.p3i3">Налоговое планирование</li>
-          <li data-i18n="pricing.p3i4">Представление интересов в ФНС</li>
+          <li data-i18n="pricing.p3i4">Представление интересов в SFS</li>
           <li data-i18n="pricing.p3i5">Финансовый директор на part-time</li>
           <li data-i18n="pricing.p3i6">Ответ в течение 30 минут</li>
         </ul>
@@ -490,11 +498,11 @@
           </div>
           <div class="chip-fact">
             <p class="chip-fact__key" data-i18n="team.specLabel">Специализация</p>
-            <p class="chip-fact__val" data-i18n="team.m1spec">ОСНО, НДС, ВЭД</p>
+            <p class="chip-fact__val" data-i18n="team.m1spec">Общий режим, TVA, ВЭД</p>
           </div>
           <div class="chip-fact">
             <p class="chip-fact__key" data-i18n="team.certLabel">Аттестат</p>
-            <p class="chip-fact__val" data-i18n="team.m1cert">ИПБ России, ДипИФР</p>
+            <p class="chip-fact__val" data-i18n="team.m1cert">ACAP Moldova, ДипИФР</p>
           </div>
         </div>
         <p class="person-facts__bio" data-i18n="team.m1bio">Начинала бухгалтером на производстве, прошла четыре выездные проверки без доначислений. Основала «Сальдо» в 2014 году, потому что устала объяснять клиентам чужие ошибки.</p>
@@ -505,7 +513,7 @@
         <blockquote class="person-quote__text" data-i18n="team.m1quote">«Хороший учёт — это когда собственник спит спокойно, а не когда красиво выглядит отчёт»</blockquote>
         <div class="person-quote__foot">
           <p class="mono" data-i18n="team.specLabel">Специализация</p>
-          <p data-i18n="team.m1spec">ОСНО, НДС, ВЭД</p>
+          <p data-i18n="team.m1spec">Общий режим, TVA, ВЭД</p>
         </div>
       </article>
 
@@ -567,7 +575,7 @@
           </div>
           <div class="mate__fact">
             <dt data-i18n="team.specLabel">Специализация</dt>
-            <dd data-i18n="team.m2spec">Споры с ФНС, проверки</dd>
+            <dd data-i18n="team.m2spec">Споры с SFS, проверки</dd>
           </div>
         </dl>
         <blockquote class="mate__quote" data-i18n="team.m2quote">«Требование из налоговой — это не приговор, а переписка. Важно отвечать вовремя и по существу»</blockquote>
@@ -590,10 +598,10 @@
           </div>
           <div class="mate__fact">
             <dt data-i18n="team.specLabel">Специализация</dt>
-            <dd data-i18n="team.m3spec">Зарплата, кадры, СФР</dd>
+            <dd data-i18n="team.m3spec">Зарплата, кадры, CNAS</dd>
           </div>
         </dl>
-        <blockquote class="mate__quote" data-i18n="team.m3quote">«Зарплата должна приходить в срок и до копейки. Всё остальное — детали моей работы»</blockquote>
+        <blockquote class="mate__quote" data-i18n="team.m3quote">«Зарплата должна приходить в срок и до последнего бана. Всё остальное — детали моей работы»</blockquote>
       </article>
 
       <article class="card card--hover mate reveal" data-reveal-index="2">
@@ -686,15 +694,15 @@
             <span data-i18n="faq.q2">Кто отвечает, если из-за ошибки придёт штраф?</span>
             <span class="disclosure__icon" aria-hidden="true"></span>
           </summary>
-          <div class="disclosure__body"><p data-i18n="faq.a2">Мы. Ответственность прописана в договоре: штрафы и пени, возникшие по нашей вине, компенсируем. Профессиональная ответственность застрахована на 5 млн ₽. За периоды до начала обслуживания мы не отвечаем, но помогаем разобраться с последствиями.</p></div>
+          <div class="disclosure__body"><p data-i18n="faq.a2">Мы. Ответственность прописана в договоре: штрафы и пени, возникшие по нашей вине, компенсируем. Профессиональная ответственность застрахована на 1 000 000 MDL. За периоды до начала обслуживания мы не отвечаем, но помогаем разобраться с последствиями.</p></div>
         </details>
 
         <details class="disclosure">
           <summary>
-            <span data-i18n="faq.q3">Работаете в моей 1С или нужна ваша?</span>
+            <span data-i18n="faq.q3">Работаете в моей программе или нужна ваша?</span>
             <span class="disclosure__icon" aria-hidden="true"></span>
           </summary>
-          <div class="disclosure__body"><p data-i18n="faq.a3">Как удобнее вам. Можем подключиться к вашей базе по RDP или через облако, можем развернуть 1С:Фреш на нашей стороне и дать вам доступ. База в любом случае остаётся вашей: при расторжении договора выгружаем всё в течение трёх дней.</p></div>
+          <div class="disclosure__body"><p data-i18n="faq.a3">Как удобнее вам. Можем подключиться к вашей базе удалённо или через облако, можем развернуть учётную систему на нашей стороне и дать вам доступ. База в любом случае остаётся вашей: при расторжении договора выгружаем всё в течение трёх дней.</p></div>
         </details>
 
         <details class="disclosure">
@@ -718,7 +726,7 @@
             <span data-i18n="faq.q6">Как быстро вы отвечаете?</span>
             <span class="disclosure__icon" aria-hidden="true"></span>
           </summary>
-          <div class="disclosure__body"><p data-i18n="faq.a6">В рабочее время: до конца дня на тарифе «Старт», в течение 2 часов на «Бизнесе» и в течение 30 минут на «Полном аутсорсе». Срочные вопросы по требованиям ФНС и блокировкам берём в работу вне очереди на любом тарифе.</p></div>
+          <div class="disclosure__body"><p data-i18n="faq.a6">В рабочее время: до конца дня на тарифе «Старт», в течение 2 часов на «Бизнесе» и в течение 30 минут на «Полном аутсорсе». Срочные вопросы по запросам SFS и блокировкам берём в работу вне очереди на любом тарифе.</p></div>
         </details>
       </div>
     </div>
@@ -742,7 +750,7 @@
         <div class="contact__list">
           <div class="contact__item">
             <p class="mono" data-i18n="contact.phoneLabel">Телефон</p>
-            <a href="tel:+74950000000">+7 495 000-00-00</a>
+            <a href="tel:+37322000000">+373 22 000-000</a>
           </div>
           <div class="contact__item">
             <p class="mono" data-i18n="contact.emailLabel">Почта</p>
@@ -750,16 +758,23 @@
           </div>
           <div class="contact__item">
             <p class="mono" data-i18n="contact.addressLabel">Офис</p>
-            <p data-i18n="contact.addressValue">Москва, Пресненская наб., 12, офис 418</p>
+            <p data-i18n="contact.addressValue">Кишинёв, бул. Штефан чел Маре, 148, офис 6</p>
           </div>
           <div class="contact__item">
             <p class="mono" data-i18n="contact.hoursLabel">Часы работы</p>
-            <p data-i18n="contact.hoursValue">Пн–Пт, 09:00–19:00 МСК</p>
+            <p data-i18n="contact.hoursValue">Пн–Пт, 09:00–18:00 (EET)</p>
           </div>
         </div>
       </div>
 
       <form class="card form reveal" data-reveal-index="1" data-form novalidate>
+        <!-- Honeypot: невидимо и недоступно для людей (клавиатура, скринридер),
+             но обычный бот-парсер поля видит и заполняет. Заполнено — значит бот. -->
+        <div class="visually-hidden" aria-hidden="true">
+          <label for="f-website">Оставьте это поле пустым</label>
+          <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off" style="width: 1px;">
+        </div>
+
         <div class="form__grid">
           <div class="form__row">
             <div class="field">
@@ -772,7 +787,7 @@
             <div class="field">
               <label class="field__label" for="f-phone" data-i18n="contact.fPhone">Телефон</label>
               <input class="field__control" id="f-phone" name="phone" type="tel" autocomplete="tel"
-                     placeholder="+7 900 000-00-00" data-i18n-attr="placeholder:contact.fPhonePh">
+                     placeholder="+373 69 123 456" data-i18n-attr="placeholder:contact.fPhonePh">
               <p class="field__error" role="alert"></p>
             </div>
           </div>
@@ -789,9 +804,9 @@
               <label class="field__label" for="f-entity" data-i18n="contact.fType">Форма бизнеса</label>
               <select class="field__control" id="f-entity" name="entity">
                 <option value="" data-i18n="contact.fTypeOpt0">Выберите вариант</option>
-                <option value="ip" data-i18n="contact.fTypeOpt1">ИП</option>
-                <option value="ooo" data-i18n="contact.fTypeOpt2">ООО</option>
-                <option value="self" data-i18n="contact.fTypeOpt3">Самозанятый</option>
+                <option value="ii" data-i18n="contact.fTypeOpt1">ÎI (индивидуальное предприятие)</option>
+                <option value="srl" data-i18n="contact.fTypeOpt2">SRL</option>
+                <option value="self" data-i18n="contact.fTypeOpt3">Независимая деятельность</option>
                 <option value="none" data-i18n="contact.fTypeOpt4">Ещё не зарегистрирован</option>
               </select>
               <p class="field__error" role="alert"></p>
@@ -801,7 +816,7 @@
           <div class="field">
             <label class="field__label" for="f-message" data-i18n="contact.fMsg">Что нужно</label>
             <textarea class="field__control" id="f-message" name="message"
-                      placeholder="Например: ООО на УСН, 8 сотрудников, нужен полный учёт с сентября"
+                      placeholder="Например: SRL на общем режиме, 8 сотрудников, нужен полный учёт с сентября"
                       data-i18n-attr="placeholder:contact.fMsgPh"></textarea>
             <p class="field__error" role="alert"></p>
           </div>
@@ -816,6 +831,8 @@
             </label>
 
             <button class="btn btn--primary btn--block" type="submit" data-i18n="contact.submit">Отправить заявку</button>
+
+            <p class="form__send-error" role="alert" data-form-send-error hidden></p>
 
             <p class="mono" style="text-transform: none; letter-spacing: .02em; line-height: 1.6;" data-i18n="contact.formNote">Нажимая кнопку, вы не берёте на себя никаких обязательств — это просто заявка на разговор.</p>
           </div>
@@ -859,17 +876,18 @@
       </div>
 
       <div class="footer__col">
-        <h3 data-i18n="footer.colLegal">Документы</h3>
+        <h3 data-i18n="footer.colContacts">Контакты</h3>
         <ul>
-          <li><a href="#contact" data-i18n="footer.privacy">Политика конфиденциальности</a></li>
-          <li><a href="#contact" data-i18n="footer.terms">Договор оферты</a></li>
-          <li><a href="#contact" data-i18n="footer.requisites">Реквизиты</a></li>
+          <li><a href="tel:+37322000000">+373 22 000-000</a></li>
+          <li><a href="mailto:hello@saldo.example">hello@saldo.example</a></li>
+          <li><span data-i18n="contact.addressValue">Кишинёв, бул. Штефан чел Маре, 148, офис 6</span></li>
+          <li><span data-i18n="contact.hoursValue">Пн–Пт, 09:00–18:00 (EET)</span></li>
         </ul>
       </div>
     </div>
 
     <div class="footer__bottom">
-      <p data-i18n="footer.copyright">© 2026 ООО «Сальдо». Все права защищены.</p>
+      <p data-i18n="footer.copyright">© 2026 SRL «Сальдо». Все права защищены.</p>
       <p data-i18n="footer.disclaimer">Данные на сайте демонстрационные.</p>
     </div>
   </div>

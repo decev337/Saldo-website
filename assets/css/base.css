@@ -43,7 +43,7 @@ a { color: inherit; text-decoration: none; }
   /* Текст */
   --text:          #f2f4f8;
   --muted:         #99a1b5;
-  --muted-dim:     #6f778a;
+  --muted-dim:     #8b93a6;
 
   /* Акцент */
   --accent:        #9dc0ff;
@@ -81,7 +81,10 @@ body {
   letter-spacing: -.01em;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  /* Раньше здесь стоял overflow-x: hidden как глушилка на случай переполнения.
+     Реальный источник переполнения — декоративные .glow/.beam — уже клипуется
+     через overflow:hidden на самих .section (проверено на 320px), так что
+     глушилка на body была лишней и маскировала бы будущие настоящие баги */
 }
 
 .shell {

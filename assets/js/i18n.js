@@ -110,16 +110,38 @@
     document.dispatchEvent(new CustomEvent('langchange', { detail: { lang: lang } }));
   }
 
+  /* Языки, для которых показываем русскую версию.
+     ro/mo здесь потому, что сайт молдавский: посетитель с браузером на ro-MD
+     скорее прочитает русскую версию, чем английскую. Когда появится румынский
+     перевод — заводим для него отдельную ветку в I18N и убираем 'ro' и 'mo'
+     отсюда, добавив явную ветку выше. */
+  var RU_LOCALES = ['ru', 'uk', 'be', 'ro', 'mo'];
+
+  function pickByLocale(tag) {
+    var lang = String(tag || '').toLowerCase().split('-')[0];
+    if (!lang) return null;
+
+    for (var i = 0; i < RU_LOCALES.length; i++) {
+      if (lang === RU_LOCALES[i]) return 'ru';
+    }
+
+    return 'en';
+  }
+
   function detectInitial() {
     var stored = readStored();
     if (stored && I18N[stored]) return stored;
 
-    var browser = (navigator.language || '').toLowerCase();
+    /* navigator.languages отражает весь список предпочтений пользователя,
+       navigator.language — только первый. Идём по списку и берём первое
+       совпадение, чтобы не промахнуться на редком основном языке. */
+    var list = navigator.languages && navigator.languages.length
+      ? navigator.languages
+      : [navigator.language];
 
-    /* Русский — язык по умолчанию; на английский уходим только если браузер
-       явно не русскоязычный */
-    if (browser && browser.indexOf('ru') !== 0 && browser.indexOf('uk') !== 0 && browser.indexOf('be') !== 0) {
-      return 'en';
+    for (var i = 0; i < list.length; i++) {
+      var match = pickByLocale(list[i]);
+      if (match) return match;
     }
 
     return DEFAULT_LANG;

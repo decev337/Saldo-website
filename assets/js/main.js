@@ -6,15 +6,39 @@
 (function () {
   'use strict';
 
+  /* ===========================================================================
+     НАСТРОЙКА ОТПРАВКИ ЗАЯВОК
+
+     Вставьте сюда endpoint формы — и заявки начнут приходить на почту.
+     Пока строка пустая, форма работает в демо-режиме: валидирует поля
+     и показывает экран успеха, но никуда не отправляет.
+
+     Formspree:  зарегистрируйтесь на formspree.io, создайте форму,
+                 скопируйте её адрес вида https://formspree.io/f/xxxxxxxx
+     Web3Forms, Getform, Basin настраиваются так же — любой сервис,
+     принимающий POST с FormData и отвечающий 2xx, подойдёт.
+
+     Важно: fetch не работает при открытии файла по file:// — проверять
+     отправку нужно на хостинге (GitHub Pages подойдёт).
+     =========================================================================== */
+  var FORM_ENDPOINT = '';
+
   /* ---------------------------------------------------------------- Навбар -- */
   function initNav() {
     var nav = document.querySelector('[data-nav]');
     var burger = document.querySelector('[data-burger]');
     var mobile = document.querySelector('[data-mobile-menu]');
+    var main = document.getElementById('main');
+    var footer = document.querySelector('.footer');
     if (!nav) return;
 
-    /* Уплотняем панель после небольшой прокрутки */
+    var menuOpen = false;
+
+    /* Уплотняем панель после небольшой прокрутки.
+       Пока меню открыто, body переведён в position:fixed и scrollY обнуляется —
+       без этой проверки навбар на глазах терял бы фон при открытии меню */
     var onScroll = function () {
+      if (menuOpen) return;
       nav.classList.toggle('is-scrolled', window.scrollY > 24);
     };
     onScroll();
@@ -22,10 +46,42 @@
 
     if (!burger || !mobile) return;
 
+    var savedScrollY = 0;
+
+    /* overflow:hidden на body не держит скролл в Safari на iOS — фон всё
+       равно можно протащить пальцем. Фиксируем body через position:fixed
+       со смещением на текущий scrollY и возвращаем его при закрытии. */
+    var lockScroll = function () {
+      savedScrollY = window.scrollY;
+      document.body.style.position = 'fixed';
+      document.body.style.top = -savedScrollY + 'px';
+      document.body.style.left = '0';
+      document.body.style.right = '0';
+    };
+
+    var unlockScroll = function () {
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
+      window.scrollTo(0, savedScrollY);
+    };
+
     var setOpen = function (open) {
+      menuOpen = open;
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
       mobile.classList.toggle('is-open', open);
-      document.body.style.overflow = open ? 'hidden' : '';
+
+      if (open) lockScroll(); else unlockScroll();
+
+      /* Пока открыт оверлей, контент под ним визуально скрыт, но без inert
+         остаётся в порядке табуляции — Tab и скринридер уходят «под» меню.
+         inert выключает фокус и доступность для всего, что лежит ниже. */
+      if (main) main.toggleAttribute('inert', open);
+      if (footer) footer.toggleAttribute('inert', open);
+
+      /* Позиция восстановлена — пересчитываем фон навбара по реальному скроллу */
+      if (!open) onScroll();
     };
 
     burger.addEventListener('click', function () {
@@ -105,11 +161,16 @@
 
   /* ------------------------------------------------------ Тумблер цен ------ */
   function initPricing() {
+    /* Если content.js не подгрузился (сеть моргнула, опечатка в пути),
+       PRICING не существует — без этой проверки ReferenceError уронит init()
+       и до initForm() дело не дойдёт: форма перестанет работать целиком */
+    if (typeof PRICING === 'undefined') return;
+
     var buttons = document.querySelectorAll('[data-entity]');
     var values = document.querySelectorAll('[data-plan]');
     if (!values.length) return;
 
-    var entity = 'ip';
+    var entity = 'ii';
 
     var render = function () {
       var lang = (window.SaldoI18n && window.SaldoI18n.lang) || 'ru';
@@ -230,6 +291,42 @@
       return false;
     };
 
+    var submitBtn = form.querySelector('button[type="submit"]');
+    var sendError = form.querySelector('[data-form-send-error]');
+
+    var showSuccess = function () {
+      form.classList.add('is-sent');
+      if (!success) return;
+
+      success.classList.add('is-shown');
+      success.setAttribute('tabindex', '-1');
+      success.focus();
+    };
+
+    /* Блокируем повторные нажатия, пока запрос в полёте */
+    var setBusy = function (busy) {
+      if (!submitBtn) return;
+
+      submitBtn.disabled = busy;
+      submitBtn.setAttribute('aria-busy', busy ? 'true' : 'false');
+      submitBtn.textContent = busy
+        ? (t('contact.sending') || 'Отправляем…')
+        : (t('contact.submit') || 'Отправить заявку');
+    };
+
+    var showSendError = function () {
+      if (!sendError) return;
+      sendError.textContent = t('contact.errSend');
+      sendError.setAttribute('data-i18n', 'contact.errSend');
+      sendError.hidden = false;
+    };
+
+    var hideSendError = function () {
+      if (!sendError) return;
+      sendError.hidden = true;
+      sendError.removeAttribute('data-i18n');
+    };
+
     /* Проверяем на blur, а после первой ошибки — сразу при вводе */
     Object.keys(rules).forEach(function (name) {
       var field = form.elements[name];
@@ -250,6 +347,12 @@
     form.addEventListener('submit', function (event) {
       event.preventDefault();
 
+      /* Honeypot: скрытое от людей поле, которое видят и заполняют только
+         боты. Если оно непустое — молча отбрасываем заявку, без ошибок
+         и без экрана успеха, чтобы не подсказывать боту, что его поймали */
+      var honeypot = form.elements.website;
+      if (honeypot && honeypot.value) return;
+
       var firstInvalid = null;
 
       Object.keys(rules).forEach(function (name) {
@@ -261,27 +364,31 @@
         return;
       }
 
-      /* ------------------------------------------------------------------
-         ЗДЕСЬ ПОДКЛЮЧАЕТСЯ РЕАЛЬНАЯ ОТПРАВКА.
-         Сейчас заявка никуда не уходит — показываем только экран успеха.
-         Пример для Formspree (нужен свой endpoint):
-
-           fetch('https://formspree.io/f/ВАШ_ID', {
-             method: 'POST',
-             headers: { Accept: 'application/json' },
-             body: new FormData(form)
-           }).then(...)
-
-         Внимание: fetch не работает при открытии файла по file:// —
-         проверять отправку нужно на нормальном хостинге или локальном сервере.
-         ------------------------------------------------------------------ */
-
-      form.classList.add('is-sent');
-      if (success) {
-        success.classList.add('is-shown');
-        success.setAttribute('tabindex', '-1');
-        success.focus();
+      /* Endpoint не настроен — демо-режим: показываем успех без отправки */
+      if (!FORM_ENDPOINT) {
+        showSuccess();
+        return;
       }
+
+      setBusy(true);
+      hideSendError();
+
+      fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form)
+      })
+        .then(function (response) {
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          setBusy(false);
+          showSuccess();
+        })
+        .catch(function () {
+          /* Не теряем заполненные поля: показываем ошибку и оставляем
+             форму как есть, чтобы человек мог просто нажать ещё раз */
+          setBusy(false);
+          showSendError();
+        });
     });
 
     if (again) {
@@ -289,6 +396,7 @@
         form.reset();
         form.classList.remove('is-sent');
         if (success) success.classList.remove('is-shown');
+        hideSendError();
 
         Object.keys(rules).forEach(function (name) {
           if (form.elements[name]) clearError(form.elements[name]);
@@ -300,12 +408,23 @@
   }
 
   /* ------------------------------------------------------------------ init -- */
+  /* Каждый блок инициализации независим: если один упадёт (например, из-за
+     отсутствующего файла или неожиданной разметки), остальные всё равно
+     должны запуститься — форма не должна умирать из-за поломки навбара */
+  function safeInit(fn) {
+    try {
+      fn();
+    } catch (e) {
+      if (window.console) console.error(e);
+    }
+  }
+
   function init() {
-    initNav();
-    initActiveLink();
-    initReveal();
-    initPricing();
-    initForm();
+    safeInit(initNav);
+    safeInit(initActiveLink);
+    safeInit(initReveal);
+    safeInit(initPricing);
+    safeInit(initForm);
   }
 
   if (document.readyState === 'loading') {
