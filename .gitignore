@@ -1,3 +1,7 @@
 .DS_Store
 Thumbs.db
 *.log
+
+# Архив со скиллом: его содержимое распаковано в .claude/skills/,
+# держать в репозитории обе копии смысла нет
+10k-websites-skill.zip
