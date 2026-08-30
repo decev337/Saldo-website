@@ -47,11 +47,25 @@
   opacity: .5;
 }
 
-.hero__content { max-width: 20ch; }
 .hero .display { max-width: 15ch; }
 .hero .lead { margin-top: 26px; max-width: 46ch; }
 
-.hero__content { max-width: none; }
+/* Одна колонка по умолчанию — макет сводки просто встаёт под текстом.
+   Две колонки включаем только там, где для них есть ширина. */
+.hero__grid {
+  display: grid;
+  gap: clamp(48px, 6vw, 76px);
+  align-items: center;
+}
+
+@media (min-width: 1000px) {
+  /* Текстовой колонке отдано заметно больше: в заголовке есть строка
+     «о которой вы просто», и при равных колонках она ломалась пополам */
+  .hero__grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr); }
+
+  .hero .display { font-size: clamp(2.6rem, 4vw, 3.4rem); max-width: 15ch; }
+  .hero .lead { max-width: 44ch; }
+}
 
 .hero__actions {
   display: flex;
@@ -59,6 +73,118 @@
   gap: 12px;
   margin-top: 38px;
 }
+
+/* --- Макет сводки в hero -------------------------------------------------- */
+.hero__visual { position: relative; }
+
+/* Вторая карточка со сдвигом и наклоном — даёт глубину, как на референсе */
+.hero__visual::before {
+  content: '';
+  position: absolute;
+  inset: 30px -20px -24px 38px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: rgba(9, 12, 20, .55);
+  transform: rotate(2.4deg);
+}
+
+.hero-card {
+  position: relative;
+  padding: clamp(20px, 2.3vw, 28px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(120% 80% at 80% -10%, rgba(63, 109, 216, .28), transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .015)),
+    rgba(7, 10, 17, .94);
+  box-shadow:
+    0 40px 90px -44px rgba(0, 0, 0, .95),
+    0 0 90px -34px var(--accent-glow);
+}
+
+.hero-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.hero-card__mark { width: 20px; height: 20px; opacity: .8; }
+
+.hero-card__metric-label {
+  margin-top: 24px;
+  font-size: .9rem;
+  color: var(--muted);
+}
+
+.hero-card__metric {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+  font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+  font-weight: 500;
+  letter-spacing: -.035em;
+  line-height: 1.1;
+}
+
+.hero-card__delta {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(127, 224, 176, .12);
+  color: var(--success);
+  font-size: .78rem;
+  font-weight: 500;
+  letter-spacing: -.01em;
+}
+
+/* Столбики: высота задаётся переменной --h прямо в разметке */
+.hero-card__chart {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(6px, 1vw, 10px);
+  height: clamp(78px, 9vw, 104px);
+  margin-top: 26px;
+}
+
+.hero-card__bar {
+  flex: 1;
+  height: var(--h, 50%);
+  border-radius: 5px 5px 3px 3px;
+  background: linear-gradient(180deg, rgba(157, 192, 255, .5), rgba(157, 192, 255, .08));
+}
+
+.hero-card__bar--peak {
+  background: linear-gradient(180deg, #d5e3ff, var(--accent));
+  box-shadow: 0 0 24px -6px var(--accent-glow);
+}
+
+.hero-card__section {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+
+.hero-card__tasks { display: grid; gap: 13px; margin-top: 16px; }
+
+.hero-card__task {
+  display: grid;
+  grid-template-columns: 18px 1fr auto;
+  align-items: center;
+  gap: 11px;
+  font-size: .92rem;
+  color: var(--muted);
+}
+
+.hero-card__task svg { width: 18px; height: 18px; color: var(--muted-dim); }
+.hero-card__task.is-done svg { color: var(--success); }
+
+.hero-card__task em {
+  font-style: normal;
+  font-size: .84rem;
+  color: var(--muted-dim);
+}
+.hero-card__task.is-done em { color: var(--success); }
 
 /* Полоса «работаем с» */
 .hero__trust { margin-top: clamp(56px, 7vw, 88px); }
@@ -175,6 +301,27 @@
   flex-direction: column;
 }
 
+.service__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.service__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px; height: 46px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background:
+    radial-gradient(130% 130% at 50% 0%, rgba(63, 109, 216, .3), rgba(255, 255, 255, .02));
+  color: var(--accent);
+}
+.service__icon svg { width: 23px; height: 23px; }
+
 .service__num {
   font-family: var(--font-mono);
   font-size: .72rem;
@@ -182,7 +329,7 @@
   color: var(--muted-dim);
 }
 
-.service__title { margin-top: 20px; }
+.service__title { margin-top: 0; }
 .service__desc { margin-top: 12px; font-size: .95rem; color: var(--muted); }
 
 /* «Что входит» — работает и без JS, это <details> */
@@ -480,8 +627,18 @@
 .review__text { font-size: 1rem; line-height: 1.58; }
 
 .review__foot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
   margin-top: auto;
   padding-top: 26px;
+}
+
+.review__avatar {
+  flex: none;
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  overflow: hidden;
 }
 .review__name { font-weight: 500; letter-spacing: -.02em; }
 .review__co { font-size: .87rem; color: var(--muted); }

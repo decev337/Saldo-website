@@ -35,6 +35,22 @@ var I18N = {
       trustLabel: 'Работаем в ваших системах'
     },
 
+    /* Подписи в макете сводки рядом с заголовком. Цифры вымышленные —
+       это иллюстрация того, что видит клиент, а не реальные данные. */
+    heroCard: {
+      label: 'Сводка за август',
+      metricLabel: 'Прибыль за месяц',
+      metricValue: '142 800 MDL',
+      metricDelta: '+12,4%',
+      taskLabel: 'Отчётность',
+      t1: 'TVA за август',
+      t1s: 'Сдано',
+      t2: 'CNAS и CNAM',
+      t2s: 'Сдано',
+      t3: 'Отчёт в SFS',
+      t3s: '25 сентября'
+    },
+
     stats: {
       s1num: '12 лет',
       s1label: 'на рынке бухгалтерского аутсорса',
@@ -346,6 +362,20 @@ var I18N = {
       ctaPrimary: 'Get in touch',
       ctaSecondary: 'How it works',
       trustLabel: 'We work inside your systems'
+    },
+
+    heroCard: {
+      label: 'August summary',
+      metricLabel: 'Profit this month',
+      metricValue: '142,800 MDL',
+      metricDelta: '+12.4%',
+      taskLabel: 'Filings',
+      t1: 'TVA for August',
+      t1s: 'Filed',
+      t2: 'CNAS and CNAM',
+      t2s: 'Filed',
+      t3: 'SFS report',
+      t3s: '25 September'
     },
 
     stats: {
